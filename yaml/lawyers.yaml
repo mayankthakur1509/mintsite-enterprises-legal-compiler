@@ -36,3 +36,11 @@ lawyers:
     bio: "Focuses on expat taxation, including treaty optimization, social security agreements, and expatriate filings. Recognized for simplifying complex cross-border tax matters for executives."
     practices:
       - expat-tax
+
+  - id: "test"
+    name: "Emma Johnson"
+    title: "Expat Tax Specialist"
+    bio: "Focuses on expat taxation, including treaty optimization, social security agreements, and expatriate filings. Recognized for simplifying complex cross-border tax matters for executives."
+    practices:
+      - expat-tax
+    
