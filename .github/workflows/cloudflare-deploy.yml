@@ -1,0 +1,89 @@
+name: Build & Deploy MintSite Enterprise
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "compiler/**"
+      - "engine/**"
+      - "worker/**"
+      - "src/**"
+      - "yaml/**"
+      - "semantic/**"
+      - "package.json"
+      - ".github/workflows/**"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # -----------------------------
+      # CHECKOUT
+      # -----------------------------
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # -----------------------------
+      # NODE SETUP
+      # -----------------------------
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # -----------------------------
+      # INSTALL DEPENDENCIES
+      # -----------------------------
+      - name: Install Node dependencies
+        run: |
+          npm install
+
+      # -----------------------------
+      # CLEAN OLD DIST
+      # -----------------------------
+      - name: Clean previous dist
+        run: |
+          rm -rf dist
+
+      # -----------------------------
+      # RUN MINTSITE COMPILER
+      # -----------------------------
+      - name: Compile MintSite (YAML → Manifest)
+        run: |
+          node compiler/index.js
+
+      # -----------------------------
+      # COMMIT GENERATED DIST/
+      # -----------------------------
+      - name: Commit compiled output
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add dist || true
+
+          if git diff --cached --quiet; then
+            echo "No changes in dist/"
+            exit 0
+          fi
+
+          git commit -m "Auto-compiled MintSite output [skip ci]"
+          git push origin main
+
+      # -----------------------------
+      # DEPLOY TO CLOUDFLARE PAGES
+      # -----------------------------
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          projectName: ${{ secrets.CLOUDFLARE_PAGES_PROJECT }}
+          directory: dist

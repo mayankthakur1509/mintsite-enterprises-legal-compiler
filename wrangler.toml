@@ -1,0 +1,20 @@
+name = "multi-lawyer-legal-compiler"
+main = "worker/_worker.js"
+compatibility_date = "2024-12-01"
+
+kv_namespaces = [
+  { binding = "ACTION_E_LOG", id = "fb5f44399b0f43fd92abd8a16b90abb2" },
+  { binding = "SESSION_STORE", id = "88d4022d459c4b75940a88fb19725e66" }
+]
+
+[vars]
+CF_PROJECT_NAME = "multi-lawyer-legal-compiler"
+RENDER_MODE = "react"
+
+[assets]
+directory = "./dist"    
+
+[observability]
+enabled = true
+
+

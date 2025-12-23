@@ -1,0 +1,6 @@
+version: 1.3
+entities:
+  lawyer:
+    fields: [id, name, title, bio, practices]
+  practice_area:
+    fields: [id, name, description]
